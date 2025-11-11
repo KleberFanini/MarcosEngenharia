@@ -1,0 +1,52 @@
+<section id="sobre" class="py-24 bg-[#f9f9f9]">
+    <div class="container mx-auto px-4 relative z-10 grid md:grid-cols-2 gap-12 items-start">
+
+        <!-- Coluna Esquerda / Texto -->
+        <div>
+            <div class="inline-block bg-[#e48c14]/10 text-[#e48c14] font-semibold px-4 py-2 rounded-full text-sm mb-6">
+                Sobre nós
+            </div>
+
+            <h2 class="text-4xl md:text-5xl font-bold text-foreground mb-6">
+                Engenharia que constrói o futuro
+            </h2>
+
+            <p class="text-lg text-[#6e6d6d] text-muted-foreground mb-6 leading-relaxed">
+                Fundada em 2008, nossa empresa nasceu da visão de entregar projetos de engenharia
+                que combinam excelência técnica, inovação e compromisso com prazos e qualidade.
+            </p>
+
+            <p class="text-lg text-[#6e6d6d] text-muted-foreground mb-8 leading-relaxed">
+                Ao longo de mais de 15 anos, construímos um portfólio robusto de projetos residenciais,
+                comerciais e industriais, sempre priorizando a segurança, sustentabilidade e satisfação
+                dos nossos clientes.
+            </p>
+
+            <div class="grid grid-cols-2 gap-6">
+                <div class="bg-[#a0a0a0]/5 rounded-lg p-4 border border-[#064079]/10">
+                    <div class="text-3xl font-bold text-[#064079] mb-1">CREA</div>
+                    <div class="text-sm text-[#6e6d6d]">Registro Profissional</div>
+                </div>
+
+                <div class="bg-[#e48c14]/5 rounded-lg p-4 border border-[#e48c14]/10">
+                    <div class="text-3xl font-bold text-[#e48c14] mb-1">ISO 9001</div>
+                    <div class="text-sm text-[#6e6d6d]">Certificação de Qualidade</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Coluna Direita - Valores -->
+        <div class="grid sm:grid-cols-2 gap-6">
+            <div *ngFor="let value of values"
+                class="bg-card rounded-xl p-6 shadow-card hover:shadow-[#6e6d6d] transition-all hover:-translate-y-1 border border-[#a0a0a0]">
+                <div class="bg-[#e48c14]/10 w-12 h-12 rounded-lg flex items-center justify-center mb-4">
+                    <lucide-icon [img]="value.icon" class="w-6 h-6 text-[#e48c14]"></lucide-icon>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">{{ value.title }}</h3>
+                <p class="text-[#6e6d6d] text-sm leading-relaxed">
+                    {{ value.description }}
+                </p>
+            </div>
+        </div>
+    </div>
+</section>

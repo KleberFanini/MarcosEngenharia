@@ -1,0 +1,36 @@
+<nav class="fixed top-0 left-0 w-full z-50 border-gray-300 border-b backdrop-blur-lg bg-white/95">
+  <div class="container mx-auto px-4">
+    <!-- justify-between separa esquerda e direita -->
+    <div class="flex items-center justify-between h-16">
+
+      <!-- ESQUERDA: Logo + Links -->
+      <div class="flex items-center space-x-10">
+        <!-- Logo -->
+        <a routerLink="/home" class="flex items-center space-x-2 group">
+          <span class="text-2xl font-bold text-[#064079]">Marcos Engenharia</span>
+        </a>
+
+        <!-- Links -->
+        <div class="flex items-center space-x-6">
+          <a *ngFor="let link of navLinks"
+             [routerLink]="link.path"
+             [ngClass]="{
+               'text-[#064079] font-semibold border-b-2 border-[#064079]': isActive(link.path),
+               'text-gray-700 hover:text-[#064079]': !isActive(link.path)
+             }"
+             class="transition-colors duration-300 pb-1 font-medium text-sm">
+            {{ link.name }}
+          </a>
+        </div>
+      </div>
+
+      <!-- Botão Orçamento -->
+      <div class="flex items-center space-x-4">
+        <button
+          class="px-6 py-4 text-white font-bold bg-[#e48c14] rounded-md transition-colors duration-300">
+          Solicitar Orçamento
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,65 @@
+<section id="projetos" class="py-24 bg-white">
+  <div class="container mx-auto px-4">
+
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <div class="inline-block bg-[#e48c14]/10 text-[#e48c14] font-semibold px-4 py-2 rounded-full text-sm mb-6">
+        Portfólio
+      </div>
+      <h2 class="text-4xl md:text-5xl font-bold text-foreground mb-6">
+        Projetos que Constroem Confiança
+      </h2>
+      <p class="text-lg text-muted-foreground leading-relaxed">
+        Cada projeto é único e desenvolvido com o máximo cuidado técnico e atenção aos detalhes.
+        Conheça alguns dos nossos trabalhos mais recentes.
+      </p>
+    </div>
+
+    <!-- Projetos -->
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12 rounded-full">
+      <div *ngFor="let project of projetos"
+        class="overflow-hidden shadow-card hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border border-gray-200 group bg-card rounded-xl">
+        <div class="relative h-56 overflow-hidden bg-muted">
+          <img [src]="project.image" [alt]="project.title"
+            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-[#064079]/80 via-[#064079]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          </div>
+          <div class="absolute top-4 left-4 right-4 flex justify-between items-start">
+            <span class="bg-[#e48c14] text-[#064079] text-xs shadow-lg font-semibold px-2 py-1 rounded-full">
+              {{ project.category }}
+            </span>
+            <button
+              class="px-3 py-3 opacity-0 group-hover:opacity-100 transition-opacity shadow-lg bg-white hover:bg-gray-200 p-1 rounded">
+              <lucide-icon name="ExternalLink" class="h-4.5 w-4.5 text-[#064079]"></lucide-icon>
+            </button>
+          </div>
+          <div
+            class="absolute bottom-4 left-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <div class="flex gap-4 text-[#064079]-foreground text-sm font-medium">
+              <div *ngFor="let stat of project.stats | keyvalue" class="flex items-center text-white gap-1">
+                <span class="w-1.5 h-1.5 p-0.5 rounded-full bg-[#e48c14] flex-shrink-0"></span>
+                <span class="capitalize text-white">{{ stat.key }}: {{ stat.value }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Card Content -->
+        <div class="p-4 pb-3">
+          <h3 class="text-xl text-foreground line-clamp-1">{{ project.title }}</h3>
+          <p class="text-muted-foreground text-gray-600 text-sm line-clamp-2 min-h-[2.5rem]">{{ project.description }}
+          </p>
+        </div>
+        <div class="border-t border-gray-200 w-11/12 mx-auto pt-4 flex items-center justify-between text-sm mb-4">
+          <div class="flex items-center gap-1.5 text-muted-foreground">
+            <lucide-icon name="MapPin" class="h-4 w-4 text-accent flex-shrink-0 text-[#e48c14]"></lucide-icon>
+            <span class="text-gray-600">{{ project.location }}</span>
+          </div>
+          <div class="flex items-center gap-1.5 text-muted-foreground">
+            <lucide-icon name="Calendar" class="h-4 w-4 text-accent flex-shrink-0 text-[#e48c14]"></lucide-icon>
+            <span class="text-gray-600">{{ project.year }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

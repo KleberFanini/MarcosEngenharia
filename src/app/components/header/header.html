@@ -1,0 +1,107 @@
+<section id="header" class="relative h-[600px] flex items-center overflow-hidden">
+        <!-- Fundo com Gradiente -->
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-gradient-to-br from-[#064079] via-[#064079]/95 to-[#064079]/80"></div>
+            <div class="absolute inset-0 opacity-10">
+                <div class="absolute top-0 right-0 w-96 h-96 bg-[#f0f0f5] rounded-full blur-3xl"></div>
+                <div class="absolute bottom-0 left-0 w-96 h-96 bg-[#f0f0f5] rounded-full blur-3xl"></div>
+            </div>
+        </div>
+
+        <!-- Padrão de grade -->
+        <div class="absolute inset-0 z-0 opacity-30">
+            <div class="h-full w-full" [ngStyle]="{
+         'background-image': 'linear-gradient(#7444BC 1px, transparent 2px), linear-gradient(90deg, #7444BC 1px, transparent 1px)',
+         'background-size': '50px 50px'
+       }">
+            </div>
+        </div>
+
+        <!-- Conteúdo -->
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center justify-center">
+
+                <!-- Coluna da Esquerda-->
+                <div class="space-y-8">
+                    <div
+                        class="inline-flex items-center space-x-2 bg-primary/80 backdrop-blur-sm border border-[#e48c14] rounded-full px-4 py-2">
+                        <lucide-icon name="award" class="h-6 w-6 text-[#e48c14]"></lucide-icon>
+                        <span class="text-sm font-semibold text-white">Certificação ISO 9001:2015</span>
+                    </div>
+
+                    <h1 class="text-5xl md:text-6xl font-bold leading-tight text-white">
+                        Transformamos
+                        <span class="block glow-primary text-[#e48c14]">Ideias em Realidade</span>
+                    </h1>
+                    <p class="text-xl text-muted-foreground text-white">
+                        Soluções completas em engenharia estrutural, elétrica e hidrossanitária. Tecnologia de ponta
+                        aliada
+                        à experiência de mais de 15 anos no mercado.
+                    </p>
+
+                    <div class="flex flex-wrap gap-4">
+                        <button routerLink="/catalogo"
+                            class="group bg-[#e48c14] text-white px-6 py-3 rounded-lg hover:opacity-90 transition font-bold flex items-center gap-2">
+
+                            Solicitar Orçamento Grátis
+
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                stroke="currentColor"
+                                class="w-6 h-6 flex-shrink-0 font-bold transition-transform duration-300 group-hover:translate-x-1">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                            </svg>
+
+                        </button>
+
+                        <button routerLink="/ligas"
+                            class="border border-white bg-white/10 text-white px-6 py-3 rounded-lg font-bold hover:bg-white/30">
+                            Ver Portifólio
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Coluna da Direita -->
+                <!-- <div class="hidden lg:grid grid-cols-2 gap-4">
+
+                    <div class="space-y-4 pt-12">
+                        <div *ngFor="let feature of featureEsquerda"
+                            class="bg-primary-foreground/10 backdrop-blur-sm border border-primary-foreground/20 rounded-xl p-6 shadow-lg hover:shadow-xl transition-all hover:-translate-y-1">
+                            <div class="flex items-center gap-4">
+                                <div class="w-8 h-8 rounded-full bg-[#e48c14] flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                        stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-white">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                                    </svg>
+                                </div>
+                                <div class="text-lg font-bold text-white">{{ feature.title }}</div>
+                            </div>
+                            <p class="text-sm text-muted-foreground text-white">{{ feature.description }}</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4 pt-12">
+                        <div *ngFor="let feature of featureDireita"
+                            [ngClass]="feature.highlight ? 
+                     'bg-accent/90 backdrop-blur-sm rounded-xl p-6 shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 text-primary' :
+                     'bg-primary-foreground/10 backdrop-blur-sm border border-primary-foreground/20 rounded-xl p-6 shadow-lg hover:shadow-xl transition-all hover:-translate-y-1'">
+                            <div>
+                                <div class="w-8 h-8 flex items-center justify-center" [innerHTML]="feature.icon"></div>
+                                <div class="text-4xl font-bold mb-2">{{ feature.number }}</div>
+                                <h3 class="text-xl font-semibold mb-2">{{ feature.title }}</h3>
+                                <p class="text-primary/80 text-sm">{{ feature.description }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+            </div>
+        </div>
+
+        <!-- Indicador de Scroll -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 animate-bounce">
+            <div class="w-6 h-10 rounded-full border-2 border-[#a0a0a0] flex items-start justify-center p-2">
+                <div class="w-1 h-2 bg-[#a0a0a0] rounded-full animate-pulse"></div>
+            </div>
+        </div>
+    </section>

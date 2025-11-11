@@ -1,0 +1,56 @@
+<section id="servicos" class="py-24 bg-[#f9f9f9]">
+    <div class="container mx-auto flex items-center justify-center px-4">
+        <h2 class="inline-block bg-[#e48c14]/10 text-[#e48c14] font-semibold px-4 py-2 rounded-full text-sm mb-6">Nossos
+            Serviços</h2>
+    </div>
+    <h2 class="text-4xl md:text-5x mb-6 font-bold flex items-center justify-center">
+        Soluções Completas em Engenharia
+    </h2>
+
+    <p class="text-lg text-gray-600 leading-relaxed text-center">
+        Da concepção à entrega final, oferecemos um portfólio completo de serviços para garantir o sucesso do seu
+        projeto.
+    </p>
+
+    <!-- Cards de Serviços -->
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12 mb-12">
+        <div *ngFor="let servico of services"
+            class="bg-[#e48c14] shadow-md hover:shadow-lg transition-all duration-300 hover:translate-y-2 border border-[#e48c14] group overflow-hidden rounded-xl"
+            [ngClass]="servico.highlight 
+        ? 'bg-[#e48c14]/10 bg-gradient-to-br from-white to-[#e48c14]/5' 
+        : 'bg-white border-gray-300'">
+            <div class="p-6 border-gray-600">
+                <div class="w-14 h-14 rounded-xl flex items-center justify-center mb-4 transition-all" [ngClass]="servico.highlight 
+                ? 'bg-[#e48c14] text-[#064079] shadow-lg' 
+                : 'bg-[#e48c14]/10 text-[#e48c14] group-hover:bg-[#e48c14] group-hover:text-[#064079]'">
+                    <lucide-icon [name]="servico.icon" class="w-6 h-6"></lucide-icon>
+                </div>
+                <h3 class="text-xl font-bold transition-all duration-300">
+                    {{ servico.title }}
+                </h3>
+                <p class=" transition-all duration-300 text-gray-600 mb-2">
+                    {{ servico.description }}
+                </p>
+            </div>
+
+            <div class="p-6 py-2">
+                <div class="border-t border-gray-200 pt-4 mb-4">
+                    <ul class="space-y-2.5">
+                        <li *ngFor="let feature of servico.features"
+                            class="relative flex items-start text-sm text-gray-700 pl-6">
+                            <div class="absolute left-0 top-2 w-1.5 h-1.5 rounded-full bg-[#e48c14]"></div>
+                            <span>{{ feature }}</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <button
+                    class="group w-full flex justify-between items-center text-sm font-medium text-[#064079] hover:bg-[#e48c14] rounded-sm px-5 py-3 transition-all duration-300">
+                    Saiba Mais
+                    <lucide-icon name="arrow-right"
+                        class="w-4 h-4 transform transition-transform duration-300 group-hover:translate-x-2"></lucide-icon>
+                </button>
+            </div>
+        </div>
+    </div>
+</section>

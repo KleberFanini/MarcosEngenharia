@@ -1,0 +1,121 @@
+<section id="contato" class="py-24 bg-[#f9f9f9]">
+  <div class="container mx-auto px-4">
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <h2 class="text-4xl md:text-5xl font-bold text-foreground mb-4">
+        Solicite um Orçamento
+      </h2>
+      <p class="text-lg text-gray-600">
+        Entre em contato conosco e receba uma proposta personalizada para seu projeto.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+
+      <!-- Informações de Contato -->
+      <div class="space-y-6">
+        <div class="bg-white shadow-card border border-gray-300 rounded-lg p-6">
+          <div class="flex items-center gap-2 mb-2 text-2xl font-medium">
+            <lucide-icon name="phone" class="h-6 w-6 text-[#064079]"></lucide-icon>
+            Telefone
+          </div>
+          <p class="text-foreground font-semibold text-1xl mt-6">(93) 9222-8660</p>
+          <p class="text-muted-foreground text-sm mt-1 text-gray-700">Seg a Sex, 8h às 18h</p>
+        </div>
+
+        <div class="bg-white shadow-card border border-gray-300 rounded-lg p-6">
+          <div class="flex items-center gap-2 mb-2 text-2xl text-lg font-medium">
+            <lucide-icon name="mail" class="h-6 w-6 text-[#064079]"></lucide-icon>
+            E-mail
+          </div>
+          <p class="text-foreground font-medium text-1xl mt-6">contato@marcosengenharia.com.br</p>
+          <p class="text-muted-foreground text-sm mt-1 text-gray-700">Resposta em até 24h</p>
+        </div>
+
+        <div class="bg-white shadow-card border border-gray-300 rounded-lg p-6">
+          <div class="flex items-center gap-2 mb-2 text-2xl text-lg font-medium">
+            <lucide-icon name="map-pin" class="h-6 w-6 text-[#064079]"></lucide-icon>
+            Endereço
+          </div>
+          <p class="text-foreground font-medium text-1xl mt-6">Av. Paulista, 1000</p>
+          <p class="text-muted-foreground text-sm mt-1 text-gray-700">São Paulo, SP - 01310-100</p>
+        </div>
+      </div>
+
+      <!-- Formulário -->
+      <div class="lg:col-span-2 bg-white shadow-card border border-gray-300 rounded-lg p-6">
+        <div class="mb-4">
+          <h3 class="text-xl font-bold">Formulário de Contato</h3>
+          <p class="text-sm text-gray-600">Preencha os dados abaixo e anexe arquivos se necessário</p>
+        </div>
+
+        <form (ngSubmit)="onSubmit()" class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="space-y-2">
+              <label for="name">Nome Completo *</label>
+              <input id="name" type="text" formControlName="name" placeholder="Seu nome" required
+                class="border border-gray-300 placeholder-gray-500 rounded px-3 py-2 w-full">
+            </div>
+            <div class="space-y-2">
+              <label for="email">E-mail *</label>
+              <input id="email" type="email" formControlName="email" placeholder="seu@email.com" required
+                class="border border-gray-300 placeholder-gray-500 rounded px-3 py-2 w-full">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="space-y-2">
+              <label for="phone">Telefone *</label>
+              <input id="phone" type="tel" formControlName="phone" placeholder="(11) 99999-9999" required
+                class="border border-gray-300 placeholder-gray-500 rounded px-3 py-2 w-full">
+            </div>
+            <div class="space-y-2">
+              <label for="company">Empresa</label>
+              <input id="company" type="text" formControlName="company" placeholder="Nome da empresa (opcional)"
+                class="border border-gray-300 placeholder-gray-500 rounded px-3 py-2 w-full">
+            </div>
+
+            <div class="space-y-2">
+              <label for="service">Tipo de Serviço *</label>
+              <select id="service" formControlName="service" required
+                class="border border-gray-300 placeholder-gray-500 rounded px-3 py-2 w-full">
+                <option value="" disabled>Selecione o serviço</option>
+                <option *ngFor="let s of services" [value]="s.value">{{ s.label }}</option>
+              </select>
+            </div>
+
+            <div class="space-y-2 md:col-span-2">
+              <label for="message">Mensagem *</label>
+              <textarea id="message" formControlName="message"
+                placeholder="Descreva seu projeto e necessidades (mínimo 20 caracteres)" minlength="20" required
+                class="border border-gray-300 placeholder-gray-500 rounded px-3 py-2 w-full min-h-[8rem]"></textarea>
+            </div>
+
+            <div class="space-y-2">
+              <label for="files" class="flex items-center gap-2">
+                <lucide-icon name="upload" class="h-4 w-4"></lucide-icon>
+                Anexar Arquivos (opcional)
+              </label>
+              <input id="files" type="file" (change)="onFileChange($event)" multiple accept=".pdf,.dwg,.zip"
+                class="cursor-pointer border border-gray-300 placeholder-gray-500 rounded px-3 py-2 w-full">
+              <p class="text-xs text-muted-foreground">Formatos aceitos: PDF, DWG, ZIP (máx. 20MB)</p>
+            </div>
+
+            <div class="flex items-center space-x-2">
+              <input type="checkbox" id="consent" formControlName="consent" required class="w-4 h-4">
+              <label for="consent" class="text-sm leading-tight cursor-pointer checkbox-[#064079] rounded-lg">
+                Autorizo o uso dos meus dados conforme a LGPD para contato sobre este orçamento *
+              </label>
+            </div>
+
+            <button type="submit"
+              class="w-full bg-[#e48c14] text-white py-3 rounded-lg hover:bg-[#064079]-dark transition">
+              Enviar Solicitação
+            </button>
+          </div>
+
+
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
